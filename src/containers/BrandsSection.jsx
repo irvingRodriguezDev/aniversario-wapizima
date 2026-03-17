@@ -1,18 +1,68 @@
 import { Box, Typography, Paper } from "@mui/material";
 import { motion } from "framer-motion";
 import MarqueeRow from "../components/MarqueeRow";
-
+import LogoWapizima from "../assets/LogoWapizima.png";
+import LogoAurora from "../assets/LogoAurora.png";
+import LogoCarolina from "../assets/LogoCarolina.png";
+import LogoPrincess from "../assets/LogoPrincess.png";
+import LogoViktoria from "../assets/LogoViktoria.png";
+import LogoPrincessSpa from "../assets/LogoPrincessSpa.png";
+import LogoSpaWapizima from "../assets/LogoSpaWapizima.png";
+import LogoTokyo from "../assets/LogoTokyo.png";
 const MotionBox = motion(Box);
 
 const BRANDS = [
-  { name: "VIKTORYA", sub: "Carolina Tavera · Wapizima", accent: "#FFD700" },
-  { name: "SPA Princess", sub: "Belleza & Relajación", accent: "#FF69B4" },
-  { name: "Wapizima", sub: "TOKYO Nails", accent: "#FF1493" },
-  { name: "Princess SPA", sub: "aurora", accent: "#FFB0D8" },
-  { name: "Carolina Tavera", sub: "Wapizima Official", accent: "#FFA500" },
+  {
+    name: "VIKTORYA",
+    sub: "Carolina Tavera · Wapizima",
+    accent: "#FFD700",
+    image: LogoViktoria,
+  },
+  {
+    name: "Princess",
+    sub: "Belleza & Relajación",
+    accent: "#FF69B4",
+    image: LogoPrincess,
+  },
+  {
+    name: "Wapizima",
+    sub: "TOKYO Nails",
+    accent: "#FF1493",
+    image: LogoWapizima,
+  },
+  {
+    name: "Princess SPA",
+    sub: "aurora",
+    accent: "#FFB0D8",
+    image: LogoPrincessSpa,
+  },
+  {
+    name: "Carolina Tavera",
+    sub: "Wapizima Official",
+    accent: "#FFA500",
+    image: LogoCarolina,
+  },
+  {
+    name: "Aurora",
+    sub: "Wapizima Official",
+    accent: "#FFA500",
+    image: LogoAurora,
+  },
+  {
+    name: "Spa Wapizima",
+    sub: "Wapizima Official",
+    accent: "#FFA500",
+    image: LogoSpaWapizima,
+  },
+  {
+    name: "Tokyo",
+    sub: "Wapizima Official",
+    accent: "#FFA500",
+    image: LogoTokyo,
+  },
 ];
 
-function BrandCard({ name, sub, accent }) {
+function BrandCard({ name, sub, accent, image }) {
   return (
     <MotionBox
       whileHover={{ scale: 1.08, y: -6 }}
@@ -38,38 +88,7 @@ function BrandCard({ name, sub, accent }) {
           },
         }}
       >
-        <Box
-          sx={{
-            width: 52,
-            height: 52,
-            borderRadius: "50%",
-            background: `linear-gradient(135deg, ${accent}88, ${accent}33)`,
-            border: `2px solid ${accent}`,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            mx: "auto",
-            mb: 1.5,
-            fontSize: 20,
-            fontWeight: 900,
-            color: "#fff",
-            fontFamily: "'Playfair Display', serif",
-          }}
-        >
-          {name.charAt(0)}
-        </Box>
-        <Typography
-          sx={{
-            color: "#FFD700",
-            fontWeight: 800,
-            fontSize: 15,
-            fontFamily: "'Playfair Display', serif",
-            mb: 0.4,
-          }}
-        >
-          {name}
-        </Typography>
-        <Typography sx={{ color: "#FFB0D8", fontSize: 12 }}>{sub}</Typography>
+        <img src={image} width={400} height='auto' />
       </Paper>
     </MotionBox>
   );
